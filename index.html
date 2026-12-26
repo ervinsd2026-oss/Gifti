@@ -186,6 +186,27 @@ footer{padding:30px 0 35px;text-align:center;color:var(--gold);letter-spacing:3p
 .preview-action{border-radius:2px;background:#6c3e42;color:#fff8ee;border:1px solid #6c3e42}
 .preview-feedback{color:#795c3f}
 @media(max-width:760px){.preview-card{grid-template-columns:1fr}.preview-visual{min-height:490px;padding:22px}.greeting-paper{width:min(340px,100%)}.preview-content{padding:30px 24px}.greeting-paper .paper-title{font-size:36px}}
+
+/* Real photographic artwork sourced from free Unsplash images */
+.design-art{height:270px;position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;padding:22px;background-size:cover;background-position:center;border:0}
+.design-art:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(12,8,8,.68) 100%);z-index:0}
+.design-art:after{content:'';position:absolute;inset:12px;border:1px solid rgba(255,244,221,.68);pointer-events:none;z-index:1}
+.design-art .card-ornament{display:none}
+.design-art .art-word{z-index:2;position:relative;left:auto;right:auto;bottom:auto;color:#fff8ed;text-align:center;text-shadow:0 2px 14px #000;font:italic 32px/.98 'Cormorant Garamond',serif;max-width:90%}
+.design-art .art-word:before{display:none}
+.design-art .art-word:after{content:'G I F T I';display:block;font:9px 'DM Sans',sans-serif;letter-spacing:4px;margin-top:12px;color:#f4d6a0}
+.greeting-paper{width:min(410px,100%);aspect-ratio:4/5;position:relative;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:34px 26px;color:#fff8ed;background-size:cover;background-position:center;box-shadow:0 24px 70px #0008;border:1px solid rgba(255,236,202,.75)}
+.greeting-paper:before{content:'';position:absolute;inset:12px;border:1px solid rgba(255,245,226,.7);pointer-events:none}
+.greeting-paper:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(15,9,10,.78) 100%)}
+.greeting-paper .paper-ornament{display:none}
+.greeting-paper .paper-copy{position:relative;z-index:2;max-width:100%;text-shadow:0 2px 12px #000}
+.greeting-paper .paper-brand{font:9px 'DM Sans',sans-serif;letter-spacing:5px;margin-bottom:12px;color:#f6d9a7}
+.greeting-paper .paper-title{font:italic 42px/.98 'Cormorant Garamond',serif;margin:0 auto 13px;max-width:300px;color:#fff8ed}
+.greeting-paper .paper-rule{width:44px;height:1px;background:#e8c68b;margin:14px auto}
+.greeting-paper .paper-sub{font:italic 18px/1.35 'Cormorant Garamond',serif;max-width:280px;margin:auto;color:#fff8ed}
+.greeting-paper .paper-footer{font:9px 'DM Sans',sans-serif;letter-spacing:3px;margin-top:18px;color:#f6d9a7}
+.preview-visual{background:#15100f}
+@media(max-width:760px){.design-art{height:235px}.greeting-paper{width:min(340px,100%)}.greeting-paper .paper-title{font-size:36px}}
 </style>
 </head>
 <body>
@@ -255,11 +276,20 @@ const categories=[
 ];
 const catalog=document.getElementById('catalog'),preview=document.getElementById('preview-screen');
 let activeCategory='love',activeCard=null;
-function cardArt(title,theme,small=false){return '<div class="design-art" data-theme="'+theme+'"><svg class="card-ornament" viewBox="0 0 300 360" fill="none" aria-hidden="true"><path d="M150 28 C92 70 70 120 150 178 C230 120 208 70 150 28Z M150 178 C92 218 70 270 150 332 C230 270 208 218 150 178Z" stroke="currentColor" stroke-width="1.1"/><path d="M150 28V332 M40 180H260 M65 90L235 270 M235 90L65 270" stroke="currentColor" stroke-width=".7" opacity=".65"/><circle cx="150" cy="180" r="44" stroke="currentColor"/><circle cx="150" cy="180" r="51" stroke="currentColor" stroke-dasharray="1 5"/></svg><div class="art-word">'+title+'</div></div>'}
+const cardPhotos={
+love:['https://images.unsplash.com/photo-1674370272203-c86d6810be9f?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1619631845717-45a54a1d76e2?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1612611450279-51b46599e6ff?auto=format&fit=crop&w=1100&q=85'],
+birthday:['https://images.unsplash.com/photo-1619631845717-45a54a1d76e2?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1766555410346-84200c707100?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1737749685390-0959c05aecbb?auto=format&fit=crop&w=1100&q=85'],
+pets:['https://images.unsplash.com/photo-1718885433034-908d5bca08cf?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1718885433034-908d5bca08cf?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1718885433034-908d5bca08cf?auto=format&fit=crop&w=1100&q=85'],
+mystery:['https://images.unsplash.com/photo-1765097715915-fad8841addd1?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1766555410346-84200c707100?auto=format&fit=crop&w=1100&q=85'],
+stars:['https://images.unsplash.com/photo-1781694949169-8dad95b59995?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1781694949169-8dad95b59995?auto=format&fit=crop&w=1100&q=85'],
+life:['https://images.unsplash.com/photo-1647470224867-f5e98025cb52?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1737749685390-0959c05aecbb?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1766555410346-84200c707100?auto=format&fit=crop&w=1100&q=85']
+};
+function photoFor(theme,index=0){const arr=cardPhotos[theme]||cardPhotos.life;return arr[index%arr.length];}
+function cardArt(title,theme,index=0){return '<div class="design-art" style="background-image:url(\''+photoFor(theme,index)+'\')"><div class="art-word">'+title+'</div></div>'}
 function renderCatalog(id){activeCategory=id;const c=categories.find(x=>x.id===id);document.getElementById('catalog-title').textContent=c.name;document.getElementById('catalog-sub').textContent=c.sub;document.getElementById('cat-tabs').innerHTML=categories.map(x=>'<button class="cat-tab '+(x.id===id?'active':'')+'" data-tab="'+x.id+'">'+x.name+'</button>').join('');document.getElementById('card-grid').innerHTML=c.cards.map((x,i)=>'<article class="design-card" data-card="'+i+'">'+cardArt(x[0],id)+'<div class="design-meta"><small>'+c.name+'</small><h3>'+x[0]+'</h3><p>'+x[3]+'</p><span class="design-open">APSKATĪT KARTĪTI →</span></div></article>').join('');catalog.classList.add('open');document.body.style.overflow='hidden';}
 document.getElementById('cat-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)renderCatalog(b.dataset.tab)});
 document.getElementById('card-grid').addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(b)openPreview(categories.find(x=>x.id===activeCategory),Number(b.dataset.card))});
-function openPreview(cat,index){activeCard=cat.cards[index];const visual=document.getElementById('preview-visual');visual.style.backgroundImage='none';visual.innerHTML='<div class="greeting-paper" data-theme="'+cat.id+'"><svg class="paper-ornament" viewBox="0 0 300 360" fill="none" aria-hidden="true"><path d="M150 24 C95 66 70 120 150 180 C230 120 205 66 150 24Z M150 180 C95 220 70 274 150 336 C230 274 205 220 150 180Z" stroke="currentColor" stroke-width="1"/><path d="M150 24V336 M34 180H266 M63 83L237 277 M237 83L63 277" stroke="currentColor" stroke-width=".7"/><circle cx="150" cy="180" r="48" stroke="currentColor"/><circle cx="150" cy="180" r="56" stroke="currentColor" stroke-dasharray="1 5"/></svg><div class="paper-copy"><div class="paper-brand">G I F T I</div><h3 class="paper-title">'+activeCard[0]+'</h3><div class="paper-rule"></div><div class="paper-sub">'+activeCard[3]+'</div><div class="paper-footer">AR MĪLESTĪBU · GIFTI</div></div></div>';document.getElementById('preview-kicker').textContent='GIFTI / '+cat.name.toUpperCase();document.getElementById('preview-title').textContent=activeCard[0];document.getElementById('preview-desc').textContent=activeCard[3];document.getElementById('preview-action').textContent='Izveidot šo kartīti';document.getElementById('preview-feedback').textContent='';document.getElementById('preview-recipient').value='';document.getElementById('preview-sender').value='';document.getElementById('preview-message').value='';preview.classList.add('open');}
+function openPreview(cat,index){activeCard=cat.cards[index];const visual=document.getElementById('preview-visual');visual.style.backgroundImage='none';visual.innerHTML='<div class="greeting-paper" style="background-image:url(\''+photoFor(cat.id,index)+'\')"><div class="paper-copy"><div class="paper-brand">G I F T I</div><h3 class="paper-title">'+activeCard[0]+'</h3><div class="paper-rule"></div><div class="paper-sub">'+activeCard[3]+'</div><div class="paper-footer">AR MĪLESTĪBU · GIFTI</div></div></div>';document.getElementById('preview-kicker').textContent='GIFTI / '+cat.name.toUpperCase();document.getElementById('preview-title').textContent=activeCard[0];document.getElementById('preview-desc').textContent=activeCard[3];document.getElementById('preview-action').textContent='Izveidot šo kartīti';document.getElementById('preview-feedback').textContent='';document.getElementById('preview-recipient').value='';document.getElementById('preview-sender').value='';document.getElementById('preview-message').value='';preview.classList.add('open');}
 
 function buildExperience(cat,index){const scene=document.getElementById('experience-scene'),hint=document.getElementById('exp-hint'),controls=document.getElementById('exp-controls'),reveal=document.getElementById('exp-reveal');let progress=0;const designs={
 love:[['rose','Atver rožu ziedu','Pieskaries pumpuram, lai tas uzzied.'],['lock','Atbloķē sirdi','Pagriez sirds atslēgu un atklāj noslēpumu.'],['memory','Atmiņu fotogrāfija','Apgriez atmiņu kadru, lai ieraudzītu vēstījumu.'],['hearts','Divas sirdis','Saved kopā abas sirdis vienā solījumā.'],['vow','Mūžīgais solījums','Iededz zelta gredzenu un atklāj solījumu.']],
