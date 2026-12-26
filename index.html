@@ -136,6 +136,17 @@ footer{padding:30px 0 35px;text-align:center;color:var(--gold);letter-spacing:3p
 .art-moment-timeline .core:before,.art-moment-timeline .core:after{content:'✦';position:absolute;top:-22px;color:#ffe3a7;font-size:28px}
 .art-moment-timeline .core:before{left:10px}.art-moment-timeline .core:after{right:10px}
 @keyframes roseSway{50%{transform:rotateY(22deg) rotateZ(-8deg) translateY(-8px)}}@keyframes roseBloom{to{transform:scale(1.3) rotate(25deg)}}@keyframes heartMeet{to{transform:scale(1.14) rotateY(20deg)}}@keyframes slowSpin{to{transform:rotateY(360deg) rotateZ(360deg)}}@keyframes flames{to{opacity:.55;transform:scale(.88)}}@keyframes balloonFloat{50%{transform:translateY(-18px) rotate(8deg)}}@keyframes pinata{50%{transform:rotateY(30deg) rotateZ(10deg)}}@keyframes firework{0%,100%{transform:scale(.65);opacity:.7}50%{transform:scale(1.25);text-shadow:0 0 45px #f5c46b,0 0 80px #b33449}}@keyframes pawHop{50%{transform:translateY(-16px) rotate(12deg)}}@keyframes boneToss{50%{transform:translateY(-20px) rotate(25deg)}}@keyframes keyFloat{50%{transform:translateY(-16px) rotate(0)}}@keyframes moonFloat{50%{transform:translateY(-12px) rotate(8deg)}}@keyframes comet{0%,100%{transform:translate(-18px,12px) rotate(-25deg)}50%{transform:translate(18px,-12px) rotate(-25deg)}}@keyframes ringTurn{to{transform:rotateY(360deg)}}@keyframes trophyLift{50%{transform:translateY(-14px) rotateY(18deg)}}@keyframes cradle{50%{transform:rotate(12deg) translateY(-6px)}}
+
+/* Real WebGL scene layer */
+#experience-scene{position:relative;isolation:isolate}
+#gifti-three-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;touch-action:pan-y;cursor:pointer}
+#exp-art{display:none!important}
+.experience-stage{min-height:360px;position:relative;z-index:2;pointer-events:none}
+#exp-hint,#exp-controls,#exp-reveal{pointer-events:auto}
+#exp-controls button{border:1px solid #e8c27e;background:linear-gradient(120deg,#f3cc82,#b97836);color:#211006;border-radius:28px;padding:12px 22px;font-weight:700;cursor:pointer}
+#exp-hint{color:#f3d9a8;text-shadow:0 2px 12px #000;letter-spacing:2px;font-size:10px;text-align:center}
+#exp-reveal{max-width:320px;text-align:center;color:#fff0d6;font:italic 24px/1.3 'Cormorant Garamond',serif;text-shadow:0 2px 15px #000}
+@media(max-width:720px){.experience-scene{height:250px}.experience-stage{min-height:320px}}
 </style>
 </head>
 <body>
@@ -208,7 +219,7 @@ let activeCategory='love',activeCard=null;
 function renderCatalog(id){activeCategory=id;const c=categories.find(x=>x.id===id);document.getElementById('catalog-title').textContent=c.name;document.getElementById('catalog-sub').textContent=c.sub;document.getElementById('cat-tabs').innerHTML=categories.map(x=>'<button class="cat-tab '+(x.id===id?'active':'')+'" data-tab="'+x.id+'">'+x.name+'</button>').join('');document.getElementById('card-grid').innerHTML=c.cards.map((x,i)=>'<article class="design-card" data-card="'+i+'"><div class="design-art" style="background-image:url(\''+x[2]+'\')"><div class="art-word">'+x[0]+'</div></div><div class="design-meta"><small>'+c.name+'</small><h3>'+x[0]+'</h3><p>'+x[1]+'</p><span class="design-open">APSKATĪT KARTĪTI →</span></div></article>').join('');catalog.classList.add('open');document.body.style.overflow='hidden';}
 document.getElementById('cat-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)renderCatalog(b.dataset.tab)});
 document.getElementById('card-grid').addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(b)openPreview(categories.find(x=>x.id===activeCategory),Number(b.dataset.card))});
-function openPreview(cat,index){activeCard=cat.cards[index];const visual=document.getElementById('preview-visual');visual.style.backgroundImage='url("'+activeCard[2]+'")';visual.innerHTML='<div class="experience-stage"><div class="experience-scene" id="experience-scene"></div><div class="exp-hint" id="exp-hint">PIESKARIES, LAI SĀKTU PĀRSTEIGUMU</div><div class="exp-reveal" id="exp-reveal"></div><div class="exp-controls" id="exp-controls"></div></div>';document.getElementById('preview-kicker').textContent='GIFTI / '+cat.name.toUpperCase();document.getElementById('preview-title').textContent=activeCard[0];document.getElementById('preview-desc').textContent=activeCard[3];document.getElementById('preview-action').textContent='Izveidot šo kartīti';document.getElementById('preview-feedback').textContent='';document.getElementById('preview-recipient').value='';document.getElementById('preview-message').value='';preview.classList.add('open');buildExperience(cat,index);}
+function openPreview(cat,index){activeCard=cat.cards[index];const visual=document.getElementById('preview-visual');visual.style.backgroundImage='url("'+activeCard[2]+'")';visual.innerHTML='<div class="experience-stage"><div class="experience-scene" id="experience-scene"></div><div class="exp-hint" id="exp-hint">PIESKARIES, LAI SĀKTU PĀRSTEIGUMU</div><div class="exp-reveal" id="exp-reveal"></div><div class="exp-controls" id="exp-controls"></div></div>';document.getElementById('preview-kicker').textContent='GIFTI / '+cat.name.toUpperCase();document.getElementById('preview-title').textContent=activeCard[0];document.getElementById('preview-desc').textContent=activeCard[3];document.getElementById('preview-action').textContent='Izveidot šo kartīti';document.getElementById('preview-feedback').textContent='';document.getElementById('preview-recipient').value='';document.getElementById('preview-message').value='';preview.classList.add('open');buildExperience(cat,index);window.dispatchEvent(new CustomEvent('gifti:scene',{detail:{category:cat.id,index}}));}
 function buildExperience(cat,index){const scene=document.getElementById('experience-scene'),hint=document.getElementById('exp-hint'),controls=document.getElementById('exp-controls'),reveal=document.getElementById('exp-reveal');let progress=0;const designs={
 love:[['rose','Atver rožu ziedu','Pieskaries pumpuram, lai tas uzzied.'],['lock','Atbloķē sirdi','Pagriez sirds atslēgu un atklāj noslēpumu.'],['memory','Atmiņu fotogrāfija','Apgriez atmiņu kadru, lai ieraudzītu vēstījumu.'],['hearts','Divas sirdis','Saved kopā abas sirdis vienā solījumā.'],['vow','Mūžīgais solījums','Iededz zelta gredzenu un atklāj solījumu.']],
 birthday:[['cake','Nopūt sveces','Nopūt piecas liesmiņas un vēlies vēlēšanos.'],['balloons','Atbrīvo balonus','Pacel balonus, lai tie aiznes vēlējumu debesīs.'],['confetti','Atver konfeti pārsteigumu','Pieskaries svētku lodei, lai tā uzsprāgtu krāsu lietū.'],['carousel','Pagriez svētku karuseli','Pagriez karuseli līdz īpašais vēlējums apstājas priekšā.'],['fireworks','Iededz uguņošanu','Palaid svētku uguņošanu savā vārdā.']],
@@ -226,4 +237,67 @@ document.getElementById('preview-action').onclick=()=>{const name=document.getEl
 document.getElementById('profile').onclick=()=>renderCatalog('love');
 document.getElementById('lang').onclick=()=>{lang=lang==='lv'?'en':'lv';document.documentElement.lang=lang;document.querySelectorAll('[data-lv]').forEach(el=>{const val=el.getAttribute('data-'+lang);if(val)el.innerHTML=val});document.getElementById('lang').textContent=lang==='lv'?'LV | EN':'EN | LV';};
 </script>
-</body></html>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+let renderer,scene,camera,root,raf,phase=0,kind='love',pointerDown=false;
+const gold=new THREE.MeshStandardMaterial({color:0xd9a94f,metalness:.82,roughness:.2});
+const wine=new THREE.MeshStandardMaterial({color:0x791b2b,metalness:.28,roughness:.28});
+const cream=new THREE.MeshStandardMaterial({color:0xf4dfbb,metalness:.18,roughness:.3});
+const dark=new THREE.MeshStandardMaterial({color:0x24100d,metalness:.4,roughness:.3});
+function mesh(g,m,x=0,y=0,z=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;root.add(o);return o}
+function sphere(r,m,x=0,y=0,z=0){return mesh(new THREE.SphereGeometry(r,40,28),m,x,y,z)}
+function cylinder(rt,rb,h,m,x=0,y=0,z=0){return mesh(new THREE.CylinderGeometry(rt,rb,h,64),m,x,y,z)}
+function torus(r,t,m,x=0,y=0,z=0){return mesh(new THREE.TorusGeometry(r,t,18,96),m,x,y,z)}
+function heart(m){const sh=new THREE.Shape();sh.moveTo(0,-.8);sh.bezierCurveTo(-1.3,.05,-1.2,1.1,-.45,1.15);sh.bezierCurveTo(-.1,1.18,.08,.92,0,.72);sh.bezierCurveTo(.12,.95,.42,1.2,.78,1.12);sh.bezierCurveTo(1.55,1,1.3,.05,0,-.8);const g=new THREE.ExtrudeGeometry(sh,{depth:.28,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.09,bevelThickness:.08});g.center();const o=mesh(g,m);o.rotation.x=-.12;return o}
+function makeScene(cat){
+ root=new THREE.Group();scene.add(root);
+ if(cat==='love'){
+  heart(wine);torus(1.35,.035,gold,0,0,-.2);
+  for(let i=0;i<9;i++){const a=i*Math.PI*2/9;const p=sphere(.13,i%2?wine:cream,Math.cos(a)*1.65,Math.sin(a)*1.65,0);p.userData.orbit=true;}
+  for(let i=0;i<5;i++){const pet=sphere(.24,wine,0,.75+i*.025,.18);pet.scale.set(.65,1.25,.45);pet.rotation.z=i*Math.PI*2/5;}
+ }else if(cat==='birthday'){
+  cylinder(.92,.98,.42,wine,0,-.45);cylinder(.78,.82,.38,cream,0,-.04);cylinder(.62,.68,.32,wine,0,.31);
+  for(let i=-2;i<=2;i++){cylinder(.035,.035,.43,cream,i*.23,.68);const flame=sphere(.075,new THREE.MeshStandardMaterial({color:0xff9a32,emissive:0xff5b0a,emissiveIntensity:2}),i*.23,.94);flame.scale.y=1.6;flame.userData.flame=true;}
+  torus(.65,.035,gold,0,.48);
+ }else if(cat==='pets'){
+  const pad=sphere(.48,wine,0,-.25,0);pad.scale.set(1.15,.85,.35);
+  [[-.62,.48],[-.2,.75],[.25,.75],[.65,.48]].forEach(([x,y])=>{const toe=sphere(.23,cream,x,y,.04);toe.scale.set(.8,1,.6)});
+  torus(1.22,.035,gold,0,0,-.15);
+ }else if(cat==='mystery'){
+  const base=mesh(new THREE.BoxGeometry(1.9,1.05,1.35),wine,0,-.35,0);
+  const band=mesh(new THREE.BoxGeometry(.2,1.08,1.39),gold,0,-.34,0);
+  const lidPivot=new THREE.Group();lidPivot.position.set(0,.18,-.67);root.add(lidPivot);
+  const lid=new THREE.Mesh(new THREE.BoxGeometry(1.98,.28,1.43),gold);lid.position.set(0,.52,.67);lid.castShadow=true;lidPivot.add(lid);root.userData.lid=lidPivot;
+  const glow=sphere(.28,new THREE.MeshStandardMaterial({color:0xffd77b,emissive:0xffa51e,emissiveIntensity:2}),0,.18,0);glow.userData.glow=true;
+ }else if(cat==='stars'){
+  const planet=sphere(.82,new THREE.MeshStandardMaterial({color:0x45649d,metalness:.35,roughness:.45}),0,0,0);planet.userData.planet=true;
+  const ring=torus(1.22,.045,gold);ring.rotation.x=1.12;
+  for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,r=1.7+Math.random()*1.1;const st=sphere(.018+Math.random()*.025,cream,Math.cos(a)*r,Math.sin(a)*r,(Math.random()-.5)*1.1);st.userData.star=true;}
+ }else{
+  const a=torus(.72,.12,gold,-.43,0,0),b=torus(.72,.12,cream,.43,0,0);a.rotation.y=.65;b.rotation.y=-.65;
+  const gem=sphere(.28,wine,0,.05,.12);gem.scale.z=.45;
+  for(let i=0;i<6;i++){const s=sphere(.07,gold,Math.cos(i*Math.PI/3)*1.25,Math.sin(i*Math.PI/3)*1.25,0);s.userData.spark=true;}
+ }
+}
+function init(detail){
+ const host=document.getElementById('experience-scene');if(!host)return;
+ if(raf)cancelAnimationFrame(raf);if(renderer){renderer.dispose();renderer.domElement.remove();}
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x11070a);scene.fog=new THREE.Fog(0x11070a,5,11);
+ camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.position.set(0,0,6.8);
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.domElement.id='gifti-three-canvas';host.prepend(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xffe6c4,0x211020,2.1));
+ const key=new THREE.DirectionalLight(0xffd28a,3.4);key.position.set(-3,4,5);key.castShadow=true;scene.add(key);
+ const rim=new THREE.PointLight(0x9d3452,18,10);rim.position.set(3,1,2);scene.add(rim);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(2.2,64),new THREE.MeshBasicMaterial({color:0x261018,transparent:true,opacity:.5}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.35;scene.add(floor);
+ makeScene(detail.category);kind=detail.category;phase=0;
+ const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/Math.max(1,h);camera.updateProjectionMatrix();};resize();new ResizeObserver(resize).observe(host);
+ renderer.domElement.addEventListener('pointerdown',()=>{pointerDown=true;});
+ renderer.domElement.addEventListener('pointerup',()=>{if(pointerDown){phase=Math.min(phase+1,3);pointerDown=false;document.getElementById('exp-go')?.click();}});
+ function animate(){raf=requestAnimationFrame(animate);const t=performance.now()*.001;if(root){root.rotation.y=Math.sin(t*.38)*.13;if(kind==='stars'){root.children.forEach(o=>{if(o.userData.planet)o.rotation.y=t*.32;if(o.userData.star)o.material.opacity=.55+.45*Math.sin(t*2+o.position.x*4);});}if(kind==='birthday')root.children.forEach(o=>{if(o.userData.flame)o.scale.y=1.35+Math.sin(t*18)*.25;});if(kind==='mystery'&&root.userData.lid)root.userData.lid.rotation.x=-Math.min(phase,1)*1.45;if(phase>0){root.scale.setScalar(1+Math.min(phase,2)*.07);root.position.y=Math.sin(t*2)*.035;}}renderer.render(scene,camera);}
+ animate();
+}
+window.addEventListener('gifti:scene',e=>{if(document.getElementById('preview-screen')?.classList.contains('open'))init(e.detail);});
+document.getElementById('preview-close')?.addEventListener('click',()=>{if(raf)cancelAnimationFrame(raf);});
+document.getElementById('preview-back')?.addEventListener('click',()=>{if(raf)cancelAnimationFrame(raf);});
+</script></body></html>
