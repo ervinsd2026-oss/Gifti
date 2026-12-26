@@ -147,6 +147,45 @@ footer{padding:30px 0 35px;text-align:center;color:var(--gold);letter-spacing:3p
 #exp-hint{color:#f3d9a8;text-shadow:0 2px 12px #000;letter-spacing:2px;font-size:10px;text-align:center}
 #exp-reveal{max-width:320px;text-align:center;color:#fff0d6;font:italic 24px/1.3 'Cormorant Garamond',serif;text-shadow:0 2px 15px #000}
 @media(max-width:720px){.experience-scene{height:250px}.experience-stage{min-height:320px}}
+ 
+/* Gifti stationery collection — designed greeting cards, no stock-photo panels */
+.design-art{height:250px;display:grid;place-items:center;position:relative;overflow:hidden;background:var(--paper,#f4e8d5);color:var(--ink,#39231f);padding:18px}
+.design-art:before{content:'';position:absolute;inset:10px;border:1px solid var(--foil,#b58a54);pointer-events:none}
+.design-art:after{content:'';position:absolute;inset:16px;border:1px solid color-mix(in srgb,var(--foil,#b58a54) 45%,transparent);pointer-events:none}
+.design-art .art-word{position:relative;z-index:1;left:auto;right:auto;bottom:auto;text-align:center;max-width:90%;font:italic 34px/.96 'Cormorant Garamond',serif;color:var(--ink,#39231f);text-shadow:none}
+.design-art .art-word:before{content:'✦';display:block;color:var(--foil,#b58a54);font:16px 'DM Sans',sans-serif;letter-spacing:8px;margin-bottom:12px}
+.design-art .art-word:after{content:'G I F T I';display:block;font:8px 'DM Sans',sans-serif;letter-spacing:4px;color:var(--foil,#b58a54);margin-top:14px}
+.design-art[data-theme="love"],.greeting-paper[data-theme="love"]{--paper:#f0d9d4;--ink:#672b37;--foil:#a66b62;background:radial-gradient(ellipse at 50% 12%,#fff8f1 0,transparent 42%),linear-gradient(145deg,#f2dfd9,#e7c8c3)}
+.design-art[data-theme="birthday"],.greeting-paper[data-theme="birthday"]{--paper:#f5e8ca;--ink:#6b4828;--foil:#bd8b45;background:radial-gradient(ellipse at 50% 12%,#fffdf3 0,transparent 44%),linear-gradient(145deg,#f8edda,#ead6ad)}
+.design-art[data-theme="pets"],.greeting-paper[data-theme="pets"]{--paper:#e9e6d8;--ink:#465346;--foil:#899477;background:radial-gradient(ellipse at 50% 12%,#fffdf2 0,transparent 44%),linear-gradient(145deg,#f1efdf,#dce3d3)}
+.design-art[data-theme="mystery"],.greeting-paper[data-theme="mystery"]{--paper:#182b3d;--ink:#f2dfbb;--foil:#c6a16b;background:radial-gradient(ellipse at 50% 12%,#40546a 0,transparent 50%),linear-gradient(145deg,#17283a,#0d1828)}
+.design-art[data-theme="stars"],.greeting-paper[data-theme="stars"]{--paper:#182943;--ink:#f5e6ca;--foil:#d8b878;background:radial-gradient(ellipse at 50% 12%,#435b7d 0,transparent 52%),linear-gradient(145deg,#1c3150,#101d35)}
+.design-art[data-theme="life"],.greeting-paper[data-theme="life"]{--paper:#f0e7dc;--ink:#655047;--foil:#b18a70;background:radial-gradient(ellipse at 50% 12%,#fffdf8 0,transparent 44%),linear-gradient(145deg,#f5eee5,#e5d7ca)}
+.design-art .card-ornament{position:absolute;width:72%;height:72%;opacity:.55;color:var(--foil);pointer-events:none}
+.greeting-paper{width:min(390px,100%);aspect-ratio:4/5;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:42px 32px;color:var(--ink);background:var(--paper);box-shadow:0 24px 70px #0008;border:1px solid var(--foil)}
+.greeting-paper:before{content:'';position:absolute;inset:12px;border:1px solid var(--foil);opacity:.85}
+.greeting-paper:after{content:'';position:absolute;inset:18px;border:1px solid color-mix(in srgb,var(--foil) 40%,transparent)}
+.greeting-paper .paper-ornament{position:absolute;inset:7%;width:86%;height:86%;color:var(--foil);opacity:.62}
+.greeting-paper .paper-copy{position:relative;z-index:2;max-width:100%}
+.greeting-paper .paper-brand{font:9px 'DM Sans',sans-serif;letter-spacing:5px;margin-bottom:25px;color:var(--foil)}
+.greeting-paper .paper-title{font:italic 43px/.98 'Cormorant Garamond',serif;margin:0 auto 17px;max-width:290px}
+.greeting-paper .paper-rule{width:44px;height:1px;background:var(--foil);margin:18px auto}
+.greeting-paper .paper-sub{font:italic 17px/1.45 'Cormorant Garamond',serif;max-width:260px;margin:auto}
+.greeting-paper .paper-footer{font:9px 'DM Sans',sans-serif;letter-spacing:3px;margin-top:27px;color:var(--foil)}
+.preview-screen{padding:24px}
+.preview-card{width:min(1060px,100%);min-height:0;grid-template-columns:1fr 1fr;border:1px solid #b89465;border-radius:4px;background:#f8f2e9;box-shadow:0 30px 100px #000b}
+.preview-visual{min-height:640px;padding:38px;background:radial-gradient(ellipse at center,#3c302b,#17100f 70%);display:flex;align-items:center;justify-content:center}
+.preview-visual:after{display:none}
+.preview-content{padding:48px 46px;background:#fbf7f0;color:#45352d}
+.preview-content small{color:#987448}
+.preview-content h2{color:#49352d;font-size:46px}
+.preview-content p{color:#78675a}
+.preview-content input,.preview-content textarea{border:1px solid #d5c6b3;border-radius:2px;background:#fffdfa;color:#44372f;padding:14px}
+.preview-content input::placeholder,.preview-content textarea::placeholder{color:#a3978a}
+.preview-back{color:#8b6a43}
+.preview-action{border-radius:2px;background:#6c3e42;color:#fff8ee;border:1px solid #6c3e42}
+.preview-feedback{color:#795c3f}
+@media(max-width:760px){.preview-card{grid-template-columns:1fr}.preview-visual{min-height:490px;padding:22px}.greeting-paper{width:min(340px,100%)}.preview-content{padding:30px 24px}.greeting-paper .paper-title{font-size:36px}}
 </style>
 </head>
 <body>
@@ -216,10 +255,12 @@ const categories=[
 ];
 const catalog=document.getElementById('catalog'),preview=document.getElementById('preview-screen');
 let activeCategory='love',activeCard=null;
-function renderCatalog(id){activeCategory=id;const c=categories.find(x=>x.id===id);document.getElementById('catalog-title').textContent=c.name;document.getElementById('catalog-sub').textContent=c.sub;document.getElementById('cat-tabs').innerHTML=categories.map(x=>'<button class="cat-tab '+(x.id===id?'active':'')+'" data-tab="'+x.id+'">'+x.name+'</button>').join('');document.getElementById('card-grid').innerHTML=c.cards.map((x,i)=>'<article class="design-card" data-card="'+i+'"><div class="design-art" style="background-image:url(\''+x[2]+'\')"><div class="art-word">'+x[0]+'</div></div><div class="design-meta"><small>'+c.name+'</small><h3>'+x[0]+'</h3><p>'+x[1]+'</p><span class="design-open">APSKATĪT KARTĪTI →</span></div></article>').join('');catalog.classList.add('open');document.body.style.overflow='hidden';}
+function cardArt(title,theme,small=false){return '<div class="design-art" data-theme="'+theme+'"><svg class="card-ornament" viewBox="0 0 300 360" fill="none" aria-hidden="true"><path d="M150 28 C92 70 70 120 150 178 C230 120 208 70 150 28Z M150 178 C92 218 70 270 150 332 C230 270 208 218 150 178Z" stroke="currentColor" stroke-width="1.1"/><path d="M150 28V332 M40 180H260 M65 90L235 270 M235 90L65 270" stroke="currentColor" stroke-width=".7" opacity=".65"/><circle cx="150" cy="180" r="44" stroke="currentColor"/><circle cx="150" cy="180" r="51" stroke="currentColor" stroke-dasharray="1 5"/></svg><div class="art-word">'+title+'</div></div>'}
+function renderCatalog(id){activeCategory=id;const c=categories.find(x=>x.id===id);document.getElementById('catalog-title').textContent=c.name;document.getElementById('catalog-sub').textContent=c.sub;document.getElementById('cat-tabs').innerHTML=categories.map(x=>'<button class="cat-tab '+(x.id===id?'active':'')+'" data-tab="'+x.id+'">'+x.name+'</button>').join('');document.getElementById('card-grid').innerHTML=c.cards.map((x,i)=>'<article class="design-card" data-card="'+i+'">'+cardArt(x[0],id)+'<div class="design-meta"><small>'+c.name+'</small><h3>'+x[0]+'</h3><p>'+x[3]+'</p><span class="design-open">APSKATĪT KARTĪTI →</span></div></article>').join('');catalog.classList.add('open');document.body.style.overflow='hidden';}
 document.getElementById('cat-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)renderCatalog(b.dataset.tab)});
 document.getElementById('card-grid').addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(b)openPreview(categories.find(x=>x.id===activeCategory),Number(b.dataset.card))});
-function openPreview(cat,index){activeCard=cat.cards[index];const visual=document.getElementById('preview-visual');visual.style.backgroundImage='url("'+activeCard[2]+'")';visual.innerHTML='<div class="experience-stage"><div class="experience-scene" id="experience-scene"></div><div class="exp-hint" id="exp-hint">PIESKARIES, LAI SĀKTU PĀRSTEIGUMU</div><div class="exp-reveal" id="exp-reveal"></div><div class="exp-controls" id="exp-controls"></div></div>';document.getElementById('preview-kicker').textContent='GIFTI / '+cat.name.toUpperCase();document.getElementById('preview-title').textContent=activeCard[0];document.getElementById('preview-desc').textContent=activeCard[3];document.getElementById('preview-action').textContent='Izveidot šo kartīti';document.getElementById('preview-feedback').textContent='';document.getElementById('preview-recipient').value='';document.getElementById('preview-message').value='';preview.classList.add('open');buildExperience(cat,index);window.dispatchEvent(new CustomEvent('gifti:scene',{detail:{category:cat.id,index}}));}
+function openPreview(cat,index){activeCard=cat.cards[index];const visual=document.getElementById('preview-visual');visual.style.backgroundImage='none';visual.innerHTML='<div class="greeting-paper" data-theme="'+cat.id+'"><svg class="paper-ornament" viewBox="0 0 300 360" fill="none" aria-hidden="true"><path d="M150 24 C95 66 70 120 150 180 C230 120 205 66 150 24Z M150 180 C95 220 70 274 150 336 C230 274 205 220 150 180Z" stroke="currentColor" stroke-width="1"/><path d="M150 24V336 M34 180H266 M63 83L237 277 M237 83L63 277" stroke="currentColor" stroke-width=".7"/><circle cx="150" cy="180" r="48" stroke="currentColor"/><circle cx="150" cy="180" r="56" stroke="currentColor" stroke-dasharray="1 5"/></svg><div class="paper-copy"><div class="paper-brand">G I F T I</div><h3 class="paper-title">'+activeCard[0]+'</h3><div class="paper-rule"></div><div class="paper-sub">'+activeCard[3]+'</div><div class="paper-footer">AR MĪLESTĪBU · GIFTI</div></div></div>';document.getElementById('preview-kicker').textContent='GIFTI / '+cat.name.toUpperCase();document.getElementById('preview-title').textContent=activeCard[0];document.getElementById('preview-desc').textContent=activeCard[3];document.getElementById('preview-action').textContent='Izveidot šo kartīti';document.getElementById('preview-feedback').textContent='';document.getElementById('preview-recipient').value='';document.getElementById('preview-sender').value='';document.getElementById('preview-message').value='';preview.classList.add('open');}
+
 function buildExperience(cat,index){const scene=document.getElementById('experience-scene'),hint=document.getElementById('exp-hint'),controls=document.getElementById('exp-controls'),reveal=document.getElementById('exp-reveal');let progress=0;const designs={
 love:[['rose','Atver rožu ziedu','Pieskaries pumpuram, lai tas uzzied.'],['lock','Atbloķē sirdi','Pagriez sirds atslēgu un atklāj noslēpumu.'],['memory','Atmiņu fotogrāfija','Apgriez atmiņu kadru, lai ieraudzītu vēstījumu.'],['hearts','Divas sirdis','Saved kopā abas sirdis vienā solījumā.'],['vow','Mūžīgais solījums','Iededz zelta gredzenu un atklāj solījumu.']],
 birthday:[['cake','Nopūt sveces','Nopūt piecas liesmiņas un vēlies vēlēšanos.'],['balloons','Atbrīvo balonus','Pacel balonus, lai tie aiznes vēlējumu debesīs.'],['confetti','Atver konfeti pārsteigumu','Pieskaries svētku lodei, lai tā uzsprāgtu krāsu lietū.'],['carousel','Pagriez svētku karuseli','Pagriez karuseli līdz īpašais vēlējums apstājas priekšā.'],['fireworks','Iededz uguņošanu','Palaid svētku uguņošanu savā vārdā.']],
