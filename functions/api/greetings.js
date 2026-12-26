@@ -38,7 +38,7 @@ export async function onRequest({ request, env }) {
       await env.GIFTI_DB.prepare(
         "INSERT INTO greetings (id, code, card_id, category, recipient_name, sender_name, message, media_json, theme_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
       ).bind(id, code, cardId, category, recipientName, senderName, message, JSON.stringify(media), JSON.stringify(theme)).run();
-      return json({ id, code, url: new URL("/?gift=" + code, request.url).toString() }, 201);
+      return json({ id, code, url: "https://gifti.pages.dev/?gift=" + code }, 201);
     } catch (error) {
       return json({ error: "Could not save this greeting." }, 500);
     }
